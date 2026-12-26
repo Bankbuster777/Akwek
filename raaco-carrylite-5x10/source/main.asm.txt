@@ -1,0 +1,62 @@
+partdown 3
+assembly "RAACO CarryLite 5x10 tool trays" {
+  param height = 43 mm in 43..65 mm "Tray height: 43 for CarryLite 55, 65 for CarryLite 80"
+  let lift = height - 43 mm
+  use case_base = part("case_base.part", inner_h: height + 2 mm)
+
+  use torque_left = part("torque_left.part", height: height)
+  frame torque_left_at = place(origin: [0 mm, 0 mm, 0], z: [0, 0, 1])
+  joint torque_left_in = fixed(torque_left_at, torque_left.seat, same_way: true)
+
+  use torque_right = part("torque_right.part", height: height)
+  frame torque_right_at = place(origin: [195 mm, 0 mm, 0], z: [0, 0, 1])
+  joint torque_right_in = fixed(torque_right_at, torque_right.seat, same_way: true)
+
+  use rack_large = part("rack_large.part", height: height)
+  frame rack_large_at = place(origin: [0 mm, 84 mm, 0], z: [0, 0, 1])
+  joint rack_large_in = fixed(rack_large_at, rack_large.seat, same_way: true)
+
+  use rack_small = part("rack_small.part", height: height)
+  frame rack_small_at = place(origin: [195 mm, 84 mm, 0], z: [0, 0, 1])
+  joint rack_small_in = fixed(rack_small_at, rack_small.seat, same_way: true)
+
+  use bin_left = part("bin.part", height: height)
+  frame bin_left_at = place(origin: [0 mm, 162 mm, 0], z: [0, 0, 1])
+  joint bin_left_in = fixed(bin_left_at, bin_left.seat, same_way: true)
+
+  use bin_right = part("bin.part", height: height)
+  frame bin_right_at = place(origin: [195 mm, 162 mm, 0], z: [0, 0, 1])
+  joint bin_right_in = fixed(bin_right_at, bin_right.seat, same_way: true)
+
+  use wrench_short = part("torque_wrench.part")
+  frame wrench_short_at = place(origin: [6 mm, 21 mm, 20.6 mm + lift], z: [0, 0, 1])
+  joint wrench_short_in = fixed(wrench_short_at, wrench_short.seat, same_way: true)
+
+  use wrench_long = part("torque_wrench.part", length: 356 mm, head_l: 40 mm, tube_end: 193 mm, collar_at: 220 mm, drive: 12.7 mm, drive_top: 19.6 mm)
+  frame wrench_long_at = place(origin: [6 mm, 63 mm, 20.6 mm + lift], z: [0, 0, 1])
+  joint wrench_long_in = fixed(wrench_long_at, wrench_long.seat, same_way: true)
+
+  use w13 = part("combo_wrench.part")
+  frame w13_at = place(origin: [5 mm, 101 mm, 26 mm + lift], z: [0, 0, 1])
+  joint w13_in = fixed(w13_at, w13.seat, same_way: true)
+
+  use w10a = part("combo_wrench.part", length: 143 mm, open_w: 20.3 mm, ring_d: 15.5 mm, size: 10 mm, thick: 5.7 mm, shank: 9 mm)
+  frame w10a_at = place(origin: [5.5 mm, 123 mm, 29.8 mm + lift], z: [0, 0, 1])
+  joint w10a_in = fixed(w10a_at, w10a.seat, same_way: true)
+
+  use w10b = part("combo_wrench.part", length: 143 mm, open_w: 20.3 mm, ring_d: 15.5 mm, size: 10 mm, thick: 5.7 mm, shank: 9 mm)
+  frame w10b_at = place(origin: [5.5 mm, 145 mm, 29.8 mm + lift], z: [0, 0, 1])
+  joint w10b_in = fixed(w10b_at, w10b.seat, same_way: true)
+
+  use w8 = part("combo_wrench.part", length: 123 mm, open_w: 16.3 mm, ring_d: 13 mm, size: 8 mm, thick: 4.5 mm, shank: 7.5 mm)
+  frame w8_at = place(origin: [200.5 mm, 101 mm, 31.8 mm + lift], z: [0, 0, 1])
+  joint w8_in = fixed(w8_at, w8.seat, same_way: true)
+
+  use slotted_bar = part("slotted_bar.part")
+  frame slotted_bar_at = place(origin: [201 mm, 123 mm, 31.9 mm + lift], z: [0, 0, 1])
+  joint slotted_bar_in = fixed(slotted_bar_at, slotted_bar.seat, same_way: true)
+
+  use stub = part("combo_wrench.part", length: 101 mm, open_w: 19.3 mm, ring_d: 17.5 mm, size: 10 mm, thick: 5 mm, shank: 7 mm)
+  frame stub_at = place(origin: [201 mm, 145 mm, 30.3 mm + lift], z: [0, 0, 1])
+  joint stub_in = fixed(stub_at, stub.seat, same_way: true)
+}

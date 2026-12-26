@@ -1,0 +1,49 @@
+partdown 3
+part "Wrench rack, large" {
+  material "PETG"
+  color "#e8792b"
+  made by print(walls: 3, infill: 10)
+  or made by print(walls: 3, infill: 10), material "PLA"
+  param height = 43 mm in 43..65 mm "Height: 43 for CarryLite 55, 65 for CarryLite 80"
+  // Raises every floor with the rim, so the tools always sit just under the lid
+  let lift = height - 43 mm
+  param tool_top = 3 mm in 1..6 mm "Depth of the tools under the rim"
+  sketch plan on xy { outline = rect(195 mm, 78 mm, center: [97.5 mm, 39 mm], corner: 4 mm) }
+  block = extrude(plan, height)
+
+  param w13_l = 177 mm in 171..183 mm "13 mm wrench: slot length"
+  param w13_w = 14 mm in 11..17 mm "13 mm wrench: slot width"
+  param w13_h = 28 mm in 25..31 mm "13 mm wrench: height on edge"
+  sketch w13_plan on block.top { slot = rect(w13_l, w13_w, center: [4 mm + w13_l / 2, 17 mm], corner: 1.5 mm) }
+  w13_slot = cut(w13_plan, depth: w13_h + tool_top)
+
+  param w10a_l = 146 mm in 140..152 mm "10 mm wrench A: slot length"
+  param w10a_w = 11 mm in 8..14 mm "10 mm wrench A: slot width"
+  param w10a_h = 20.5 mm in 17.5..23.5 mm "10 mm wrench A: height on edge"
+  sketch w10a_plan on block.top { slot = rect(w10a_l, w10a_w, center: [4 mm + w10a_l / 2, 39 mm], corner: 1.5 mm) }
+  w10a_slot = cut(w10a_plan, depth: w10a_h + tool_top)
+
+  param w10b_l = 146 mm in 140..152 mm "10 mm wrench B: slot length"
+  param w10b_w = 11 mm in 8..14 mm "10 mm wrench B: slot width"
+  param w10b_h = 20.5 mm in 17.5..23.5 mm "10 mm wrench B: height on edge"
+  sketch w10b_plan on block.top { slot = rect(w10b_l, w10b_w, center: [4 mm + w10b_l / 2, 61 mm], corner: 1.5 mm) }
+  w10b_slot = cut(w10b_plan, depth: w10b_h + tool_top)
+  // Leads each wrench in
+  lead_in = chamfer(edges(block.top, w13_slot.walls) + edges(block.top, w10a_slot.walls) + edges(block.top, w10b_slot.walls), 0.8 mm)
+  // Finger room on both sides of every shank
+  sketch trough_plan on xz(-2.4 mm) {
+    trough = polygon([[54 mm, height + 5 mm], [62 mm, 9 mm + lift], [102 mm, 9 mm + lift], [110 mm, height + 5 mm]], corner: [0, 6 mm, 6 mm, 0])
+  }
+  trough = cut(trough_plan, depth: 73.2 mm)
+  // Sizes read from the wrenches themselves
+  sketch label_plan on block.top {
+    size_0 = text("13", height: 5 mm, font: bold, at: [188.4 mm, 14.5 mm], align: center)
+    size_1 = text("10", height: 5 mm, font: bold, at: [157.2 mm, 36 mm], align: center)
+    size_2 = text("10", height: 5 mm, font: bold, at: [157.2 mm, 58 mm], align: center)
+  }
+  labels = cut(label_plan, depth: 0.6 mm)
+  // Clears the case's rounded floor edge and the first printed layer's spread
+  foot = chamfer(edges(block.bottom, block.sides), 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

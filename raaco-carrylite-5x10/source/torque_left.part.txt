@@ -1,0 +1,40 @@
+partdown 3
+part "Torque tray, head half" {
+  material "PETG"
+  color "#e8792b"
+  made by print(walls: 3, infill: 10)
+  or made by print(walls: 3, infill: 10), material "PLA"
+  param height = 43 mm in 43..65 mm "Height: 43 for CarryLite 55, 65 for CarryLite 80"
+  // Raises every floor with the rim, so the tools always sit just under the lid
+  let lift = height - 43 mm
+  param lane_w = 37 mm in 35..37.5 mm "Lane width, for the 34 mm collar"
+  let lane_z = height - 21 mm
+  sketch plan on xy { outline = rect(195 mm, 84 mm, center: [97.5 mm, 42 mm], corner: 4 mm) }
+  block = extrude(plan, height)
+
+  // Two round-bottomed lanes, open toward the other half
+  sketch lane_section on yz(200 mm) {
+    small_lane = circle(d: lane_w, center: [21 mm, lane_z]) + rect(lane_w, 30 mm, center: [21 mm, lane_z + 15 mm])
+    large_lane = circle(d: lane_w, center: [63 mm, lane_z]) + rect(lane_w, 30 mm, center: [63 mm, lane_z + 15 mm])
+  }
+  lanes = cut(lane_section, depth: 197 mm)
+  // Saddles hold the 20 mm tubes level with the thick collars, clear of the pins 48 mm from the tip
+  param saddle_d = 21.6 mm in 20.5..24 mm "Saddle, for the 20 mm tube"
+  sketch saddle_section on yz(60 mm) {
+    small_notch = circle(d: saddle_d, center: [21 mm, 20.6 mm + lift]) + rect(saddle_d, 20 mm, center: [21 mm, 30.6 mm + lift])
+    large_notch = circle(d: saddle_d, center: [63 mm, 20.6 mm + lift]) + rect(saddle_d, 20 mm, center: [63 mm, 30.6 mm + lift])
+    small_web = rect(39 mm, 23 mm + lift, center: [21 mm, 13.5 mm + lift / 2])
+    large_web = rect(39 mm, 23 mm + lift, center: [63 mm, 13.5 mm + lift / 2])
+    webs = small_web + large_web - small_notch - large_notch
+  }
+  saddles = extrude(saddle_section, 12 mm)
+  // Opens the middle wall so that fingers reach around either tube
+  sketch scoop_plan on xz(-33 mm) {
+    scoop = polygon([[74 mm, height + 5 mm], [84 mm, 15 mm + lift], [136 mm, 15 mm + lift], [146 mm, height + 5 mm]], corner: [0, 6 mm, 6 mm, 0])
+  }
+  scoop = cut(scoop_plan, depth: 18 mm)
+  // Clears the case's rounded floor edge and the first printed layer's spread
+  foot = chamfer(edges(block.bottom, block.sides), 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

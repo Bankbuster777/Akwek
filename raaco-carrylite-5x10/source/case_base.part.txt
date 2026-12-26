@@ -1,0 +1,14 @@
+partdown 3
+part "RAACO CarryLite 5x10 case (reference)" {
+  material "PP" (density: 905 kg/m3)
+  color "#2b4763"
+  bought
+  designation "RAACO CarryLite 55 5x10-0"
+  param inner_h = 45 mm in 45..67 mm "Inside height: 45 or 67"
+  // rough: only the published inside size, 394 x 274 mm, is real; walls, corners and floor pattern are guesses
+  sketch plan on xy(-2 mm) { outline = rect(413 mm, 290 mm, center: [195 mm, 135 mm], corner: 12 mm) }
+  block = extrude(plan, inner_h + 2 mm)
+  sketch well_plan on block.top { well = rect(394 mm, 274 mm, center: [195 mm, 135 mm], corner: 4 mm) }
+  well = cut(well_plan, depth: inner_h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

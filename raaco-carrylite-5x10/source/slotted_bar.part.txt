@@ -1,0 +1,15 @@
+partdown 3
+part "Flat slotted bar (reference)" {
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation "Slotted bar tool, already owned"
+  // rough: sizes scaled from photos beside a ruler
+  sketch plan on xz {
+    bar = rect(117 mm, 15.5 mm, center: [58.5 mm, 0], corner: 2 mm)
+    cuts = rect(18 mm, 8 mm, center: [0, 0]) + rect(18 mm, 6.5 mm, center: [117 mm, 0]) + circle(d: 5.5 mm, center: [45 mm, 0]) + circle(d: 5.5 mm, center: [72 mm, 0])
+    outline = bar - cuts
+  }
+  bar = extrude(plan, 6 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

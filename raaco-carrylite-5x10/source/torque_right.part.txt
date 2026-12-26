@@ -1,0 +1,36 @@
+partdown 3
+part "Torque tray, handle half" {
+  material "PETG"
+  color "#e8792b"
+  made by print(walls: 3, infill: 10)
+  or made by print(walls: 3, infill: 10), material "PLA"
+  param height = 43 mm in 43..65 mm "Height: 43 for CarryLite 55, 65 for CarryLite 80"
+  // Raises every floor with the rim, so the tools always sit just under the lid
+  let lift = height - 43 mm
+  param lane_w = 37 mm in 35..37.5 mm "Lane width, for the 34 mm collar"
+  let lane_z = height - 21 mm
+  sketch plan on xy { outline = rect(195 mm, 84 mm, center: [97.5 mm, 42 mm], corner: 4 mm) }
+  block = extrude(plan, height)
+
+  // Ends leave about 6 mm beyond each wrench's longest setting
+  param small_end = 110 mm in 100..115 mm "End of the short lane"
+  param large_end = 170 mm in 160..173 mm "End of the long lane"
+  sketch small_section on yz(small_end) {
+    lane = circle(d: lane_w, center: [21 mm, lane_z]) + rect(lane_w, 30 mm, center: [21 mm, lane_z + 15 mm])
+  }
+  small_lane = cut(small_section, depth: small_end + 5 mm)
+  sketch large_section on yz(large_end) {
+    lane = circle(d: lane_w, center: [63 mm, lane_z]) + rect(lane_w, 30 mm, center: [63 mm, lane_z + 15 mm])
+  }
+  large_lane = cut(large_section, depth: large_end + 5 mm)
+  // Uses the length left over behind the handles for sockets and bits
+  sketch pocket_plan on block.top {
+    small_pocket = rect(189.5 mm - small_end, lane_w, center: [(small_end + 195 mm - 0.5 mm) / 2, 21 mm], corner: 4 mm)
+    large_pocket = rect(189.5 mm - large_end, lane_w, center: [(large_end + 195 mm - 0.5 mm) / 2, 63 mm], corner: 4 mm)
+  }
+  pockets = cut(pocket_plan, depth: height - 3 mm)
+  // Clears the case's rounded floor edge and the first printed layer's spread
+  foot = chamfer(edges(block.bottom, block.sides), 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Combination wrench (reference)" {
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation "Combination wrench, already owned"
+  // rough: traced sizes from photos beside a ruler; the ring's 15 degree lean is drawn as a step
+  param length = 175 mm in 95..180 mm "Length"
+  param open_w = 27.7 mm in 14..30 mm "Open end width"
+  param ring_d = 20 mm in 11..22 mm "Ring diameter"
+  param size = 13 mm in 7..14 mm "Size"
+  param thick = 7.5 mm in 4..8 mm "Open end thickness"
+  param shank = 12 mm in 6..13 mm "Shank width"
+  sketch shank_plan on xz { shank = rect(length - open_w / 2 - ring_d / 2, shank, center: [(length + open_w / 2 - ring_d / 2) / 2, 0]) }
+  bar = extrude(shank_plan, 0.6 * thick, both: true)
+  sketch open_plan on xz { jaw = circle(d: open_w, center: [open_w / 2, 0]) - move(turn(rect(open_w, size, center: [-open_w / 2 + size * 0.35, 0]), 15 deg), by: [open_w / 2, 0]) }
+  jaw = extrude(open_plan, thick, both: true)
+  sketch ring_plan on xz(-0.3 * thick) { ring = circle(d: ring_d, center: [length - ring_d / 2, 0]) }
+  ring = extrude(ring_plan, thick)
+  sketch hex_plan on xz { hex = ngon(12, across: min(size, ring_d - 4 mm), center: [length - ring_d / 2, 0]) }
+  hex = cut(hex_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

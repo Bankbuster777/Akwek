@@ -1,0 +1,50 @@
+partdown 3
+part "Wrench rack, small" {
+  material "PETG"
+  color "#e8792b"
+  made by print(walls: 3, infill: 10)
+  or made by print(walls: 3, infill: 10), material "PLA"
+  param height = 43 mm in 43..65 mm "Height: 43 for CarryLite 55, 65 for CarryLite 80"
+  // Raises every floor with the rim, so the tools always sit just under the lid
+  let lift = height - 43 mm
+  param tool_top = 3 mm in 1..6 mm "Depth of the tools under the rim"
+  sketch plan on xy { outline = rect(195 mm, 78 mm, center: [97.5 mm, 39 mm], corner: 4 mm) }
+  block = extrude(plan, height)
+
+  param w8_l = 126 mm in 120..132 mm "8 mm wrench: slot length"
+  param w8_w = 10 mm in 7..13 mm "8 mm wrench: slot width"
+  param w8_h = 16.5 mm in 13.5..19.5 mm "8 mm wrench: height on edge"
+  sketch w8_plan on block.top { slot = rect(w8_l, w8_w, center: [4 mm + w8_l / 2, 17 mm], corner: 1.5 mm) }
+  w8_slot = cut(w8_plan, depth: w8_h + tool_top)
+
+  param bar_l = 121 mm in 115..127 mm "Flat slotted bar: slot length"
+  param bar_w = 9 mm in 6..12 mm "Flat slotted bar: slot width"
+  param bar_h = 16 mm in 13..19 mm "Flat slotted bar: height on edge"
+  sketch bar_plan on block.top { slot = rect(bar_l, bar_w, center: [4 mm + bar_l / 2, 39 mm], corner: 1.5 mm) }
+  bar_slot = cut(bar_plan, depth: bar_h + tool_top)
+
+  param stub_l = 105 mm in 99..111 mm "Short wrench: slot length"
+  param stub_w = 12 mm in 9..15 mm "Short wrench: slot width"
+  param stub_h = 19.5 mm in 16.5..22.5 mm "Short wrench: height on edge"
+  sketch stub_plan on block.top { slot = rect(stub_l, stub_w, center: [4 mm + stub_l / 2, 61 mm], corner: 1.5 mm) }
+  stub_slot = cut(stub_plan, depth: stub_h + tool_top)
+  // Leads each wrench in
+  lead_in = chamfer(edges(block.top, w8_slot.walls) + edges(block.top, bar_slot.walls) + edges(block.top, stub_slot.walls), 0.8 mm)
+  // Finger room on both sides of every shank
+  sketch trough_plan on xz(-2.4 mm) {
+    trough = polygon([[32 mm, height + 5 mm], [40 mm, 9 mm + lift], [76 mm, 9 mm + lift], [84 mm, height + 5 mm]], corner: [0, 6 mm, 6 mm, 0])
+  }
+  trough = cut(trough_plan, depth: 73.2 mm)
+  // Spare length becomes a small-parts pocket
+  sketch pocket_plan on block.top { pocket = rect(50 mm, 73 mm, center: [167.5 mm, 39 mm], corner: 4 mm) }
+  pocket = cut(pocket_plan, depth: height - 3 mm)
+  // Sizes read from the wrenches themselves
+  sketch label_plan on block.top {
+    size_0 = text("8", height: 5 mm, font: bold, at: [137.2 mm, 14 mm], align: center)
+  }
+  labels = cut(label_plan, depth: 0.6 mm)
+  // Clears the case's rounded floor edge and the first printed layer's spread
+  foot = chamfer(edges(block.bottom, block.sides), 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

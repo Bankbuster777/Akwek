@@ -1,0 +1,23 @@
+partdown 3
+part "Free bin" {
+  material "PETG"
+  color "#d9dcdd"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PLA"
+  param height = 43 mm in 43..65 mm "Height: 43 for CarryLite 55, 65 for CarryLite 80"
+  param wall = 1.8 mm in 1.2..3 mm "Wall"
+  param depth = 108 mm in 54..108 mm "Depth: two RAACO rows"
+  sketch plan on xy { outline = rect(195 mm, depth, center: [97.5 mm, depth / 2], corner: 4 mm) }
+  block = extrude(plan, height)
+  // Two compartments with one shared wall
+  let cell = (195 mm - 3 * wall) / 2
+  sketch cell_plan on block.top {
+    left_cell = rect(cell, depth - 2 * wall, center: [wall + cell / 2, depth / 2], corner: 3 mm)
+    right_cell = rect(cell, depth - 2 * wall, center: [195 mm - wall - cell / 2, depth / 2], corner: 3 mm)
+  }
+  cells = cut(cell_plan, depth: height - 1.6 mm)
+  // Clears the case's rounded floor edge and the first printed layer's spread
+  foot = chamfer(edges(block.bottom, block.sides), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}
