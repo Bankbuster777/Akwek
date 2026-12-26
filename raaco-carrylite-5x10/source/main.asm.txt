@@ -1,62 +1,70 @@
 partdown 3
-assembly "RAACO CarryLite 5x10 tool trays" {
-  param height = 43 mm in 43..65 mm "Tray height: 43 for CarryLite 55, 65 for CarryLite 80"
-  let lift = height - 43 mm
-  use case_base = part("case_base.part", inner_h: height + 2 mm)
+assembly "RAACO CarryLite 55 5x10 tool trays" {
+  use case_base = part("case_base.part")
 
-  use torque_left = part("torque_left.part", height: height)
-  frame torque_left_at = place(origin: [0 mm, 0 mm, 0], z: [0, 0, 1])
+  use small_left = part("small_left.part")
+  frame small_left_at = place(origin: [0.60 mm, 0.50 mm, 0.00 mm], z: [0, 0, 1])
+  joint small_left_in = fixed(small_left_at, small_left.seat, same_way: true)
+
+  use small_right = part("small_right.part")
+  frame small_right_at = place(origin: [197.10 mm, 0.50 mm, 0.00 mm], z: [0, 0, 1])
+  joint small_right_in = fixed(small_right_at, small_right.seat, same_way: true)
+
+  use wrench_left = part("wrench_left.part")
+  frame wrench_left_at = place(origin: [0.60 mm, 55.10 mm, 0.00 mm], z: [0, 0, 1])
+  joint wrench_left_in = fixed(wrench_left_at, wrench_left.seat, same_way: true)
+
+  use wrench_right = part("wrench_right.part")
+  frame wrench_right_at = place(origin: [197.10 mm, 55.10 mm, 0.00 mm], z: [0, 0, 1])
+  joint wrench_right_in = fixed(wrench_right_at, wrench_right.seat, same_way: true)
+
+  use torque_left = part("torque_left.part")
+  frame torque_left_at = place(origin: [0.60 mm, 164.40 mm, 0.00 mm], z: [0, 0, 1])
   joint torque_left_in = fixed(torque_left_at, torque_left.seat, same_way: true)
 
-  use torque_right = part("torque_right.part", height: height)
-  frame torque_right_at = place(origin: [195 mm, 0 mm, 0], z: [0, 0, 1])
+  use torque_right = part("torque_right.part")
+  frame torque_right_at = place(origin: [197.10 mm, 164.40 mm, 0.00 mm], z: [0, 0, 1])
   joint torque_right_in = fixed(torque_right_at, torque_right.seat, same_way: true)
 
-  use rack_large = part("rack_large.part", height: height)
-  frame rack_large_at = place(origin: [0 mm, 84 mm, 0], z: [0, 0, 1])
-  joint rack_large_in = fixed(rack_large_at, rack_large.seat, same_way: true)
+  use torque_short = part("torque_wrench.part")
+  frame torque_short_at = place(origin: [261.00 mm, 195.90 mm, 22.00 mm], z: [0, 0, 1])
+  joint torque_short_in = fixed(torque_short_at, torque_short.seat, same_way: true)
 
-  use rack_small = part("rack_small.part", height: height)
-  frame rack_small_at = place(origin: [195 mm, 84 mm, 0], z: [0, 0, 1])
-  joint rack_small_in = fixed(rack_small_at, rack_small.seat, same_way: true)
+  use torque_long = part("torque_wrench.part", tip: 213 mm, ring: 175 mm, drive: 9.53 mm, drive_top: 18.3 mm)
+  frame torque_long_at = place(origin: [244.00 mm, 242.00 mm, 22.00 mm], z: [0, 0, 1])
+  joint torque_long_in = fixed(torque_long_at, torque_long.seat, same_way: true)
 
-  use bin_left = part("bin.part", height: height)
-  frame bin_left_at = place(origin: [0 mm, 162 mm, 0], z: [0, 0, 1])
-  joint bin_left_in = fixed(bin_left_at, bin_left.seat, same_way: true)
+  use w13_tool = part("w13_ref.part")
+  frame w13_at = place(origin: [9.00 mm, 75.60 mm, 33.00 mm], z: [0, 0, 1])
+  joint w13_in = fixed(w13_at, w13_tool.seat, same_way: true)
 
-  use bin_right = part("bin.part", height: height)
-  frame bin_right_at = place(origin: [195 mm, 162 mm, 0], z: [0, 0, 1])
-  joint bin_right_in = fixed(bin_right_at, bin_right.seat, same_way: true)
+  use w10a_tool = part("w10_ref.part")
+  frame w10a_at = place(origin: [9.00 mm, 110.60 mm, 35.00 mm], z: [0, 0, 1])
+  joint w10a_in = fixed(w10a_at, w10a_tool.seat, same_way: true)
 
-  use wrench_short = part("torque_wrench.part")
-  frame wrench_short_at = place(origin: [6 mm, 21 mm, 20.6 mm + lift], z: [0, 0, 1])
-  joint wrench_short_in = fixed(wrench_short_at, wrench_short.seat, same_way: true)
+  use w10b_tool = part("w10_ref.part")
+  frame w10b_at = place(origin: [9.00 mm, 143.10 mm, 35.00 mm], z: [0, 0, 1])
+  joint w10b_in = fixed(w10b_at, w10b_tool.seat, same_way: true)
 
-  use wrench_long = part("torque_wrench.part", length: 356 mm, head_l: 40 mm, tube_end: 193 mm, collar_at: 220 mm, drive: 12.7 mm, drive_top: 19.6 mm)
-  frame wrench_long_at = place(origin: [6 mm, 63 mm, 20.6 mm + lift], z: [0, 0, 1])
-  joint wrench_long_in = fixed(wrench_long_at, wrench_long.seat, same_way: true)
+  use w8_tool = part("w8_ref.part")
+  frame w8_at = place(origin: [205.50 mm, 74.60 mm, 36.50 mm], z: [0, 0, 1])
+  joint w8_in = fixed(w8_at, w8_tool.seat, same_way: true)
 
-  use w13 = part("combo_wrench.part")
-  frame w13_at = place(origin: [5 mm, 101 mm, 26 mm + lift], z: [0, 0, 1])
-  joint w13_in = fixed(w13_at, w13.seat, same_way: true)
+  use bar_tool = part("bar_ref.part")
+  frame bar_at = place(origin: [205.50 mm, 107.10 mm, 37.50 mm], z: [0, 0, 1])
+  joint bar_in = fixed(bar_at, bar_tool.seat, same_way: true)
 
-  use w10a = part("combo_wrench.part", length: 143 mm, open_w: 20.3 mm, ring_d: 15.5 mm, size: 10 mm, thick: 5.7 mm, shank: 9 mm)
-  frame w10a_at = place(origin: [5.5 mm, 123 mm, 29.8 mm + lift], z: [0, 0, 1])
-  joint w10a_in = fixed(w10a_at, w10a.seat, same_way: true)
+  use stub_tool = part("stub_ref.part")
+  frame stub_at = place(origin: [205.50 mm, 141.60 mm, 35.50 mm], z: [0, 0, 1])
+  joint stub_in = fixed(stub_at, stub_tool.seat, same_way: true)
 
-  use w10b = part("combo_wrench.part", length: 143 mm, open_w: 20.3 mm, ring_d: 15.5 mm, size: 10 mm, thick: 5.7 mm, shank: 9 mm)
-  frame w10b_at = place(origin: [5.5 mm, 145 mm, 29.8 mm + lift], z: [0, 0, 1])
-  joint w10b_in = fixed(w10b_at, w10b.seat, same_way: true)
-
-  use w8 = part("combo_wrench.part", length: 123 mm, open_w: 16.3 mm, ring_d: 13 mm, size: 8 mm, thick: 4.5 mm, shank: 7.5 mm)
-  frame w8_at = place(origin: [200.5 mm, 101 mm, 31.8 mm + lift], z: [0, 0, 1])
-  joint w8_in = fixed(w8_at, w8.seat, same_way: true)
-
-  use slotted_bar = part("slotted_bar.part")
-  frame slotted_bar_at = place(origin: [201 mm, 123 mm, 31.9 mm + lift], z: [0, 0, 1])
-  joint slotted_bar_in = fixed(slotted_bar_at, slotted_bar.seat, same_way: true)
-
-  use stub = part("combo_wrench.part", length: 101 mm, open_w: 19.3 mm, ring_d: 17.5 mm, size: 10 mm, thick: 5 mm, shank: 7 mm)
-  frame stub_at = place(origin: [201 mm, 145 mm, 30.3 mm + lift], z: [0, 0, 1])
-  joint stub_in = fixed(stub_at, stub.seat, same_way: true)
+  // The spring leaves are drawn relaxed, so each tool overlaps its own by design
+  fit torque_short_grip = pressed(torque_short, torque_left, by: 0.9 mm)
+  fit torque_long_grip = pressed(torque_long, torque_left, by: 0.9 mm)
+  fit w13_tool_grip = pressed(w13_tool, wrench_left, by: 0.9 mm)
+  fit w10a_tool_grip = pressed(w10a_tool, wrench_left, by: 0.9 mm)
+  fit w10b_tool_grip = pressed(w10b_tool, wrench_left, by: 0.9 mm)
+  fit w8_tool_grip = pressed(w8_tool, wrench_right, by: 0.9 mm)
+  fit bar_tool_grip = pressed(bar_tool, wrench_right, by: 0.9 mm)
+  fit stub_tool_grip = pressed(stub_tool, wrench_right, by: 0.9 mm)
 }

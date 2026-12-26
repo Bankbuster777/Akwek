@@ -1,0 +1,11 @@
+partdown 3
+part "Slotted bar (reference)" {
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation "Slotted bar tool, already owned"
+  // rough: photo measurements
+  sketch plan on xy { outline = rect(111.3 mm, 15.2 mm, center: [55.65 mm, 0], corner: 2 mm) - rect(18 mm, 7.6 mm) - rect(18 mm, 6 mm, center: [111.3 mm, 0]) - circle(d: 5.5 mm, center: [43 mm, 0]) - circle(d: 5.5 mm, center: [67.5 mm, 0]) }
+  body = extrude(plan, 5.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

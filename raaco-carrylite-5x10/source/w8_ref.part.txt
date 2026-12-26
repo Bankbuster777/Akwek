@@ -1,0 +1,11 @@
+partdown 3
+part "Wrench w8 (reference)" {
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation "Combination wrench, already owned"
+  // rough: outline traced from the photo; thickness is an estimate
+  sketch plan on xy { shape = polygon([[117.00 mm, 0.07 mm], [116.46 mm, 2.58 mm], [115.24 mm, 4.46 mm], [113.46 mm, 5.82 mm], [111.03 mm, 6.52 mm], [109.13 mm, 6.38 mm], [107.63 mm, 5.85 mm], [106.30 mm, 4.96 mm], [105.14 mm, 3.64 mm], [105.16 mm, 4.27 mm], [100.58 mm, 3.90 mm], [17.85 mm, 3.69 mm], [15.39 mm, 6.20 mm], [11.88 mm, 7.63 mm], [8.33 mm, 7.94 mm], [5.27 mm, 7.32 mm], [2.68 mm, 5.57 mm], [0.00 mm, -2.36 mm], [0.76 mm, -3.91 mm], [3.32 mm, -6.63 mm], [6.33 mm, -7.94 mm], [9.37 mm, -7.93 mm], [12.46 mm, -6.50 mm], [16.59 mm, -4.09 mm], [20.67 mm, -3.50 mm], [104.92 mm, -3.43 mm], [106.00 mm, -4.81 mm], [107.27 mm, -5.78 mm], [108.74 mm, -6.40 mm], [110.62 mm, -6.65 mm], [113.10 mm, -6.10 mm], [115.18 mm, -4.63 mm], [116.55 mm, -2.47 mm]]) - circle(d: 8 mm, center: [110.60 mm, -0.07 mm]) - turn(rect(19.2 mm, 8 mm, center: [-1.20 mm, -0.41 mm], corner: 1 mm), 15 deg) }
+  body = extrude(plan, 4.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

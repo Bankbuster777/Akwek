@@ -4,27 +4,20 @@ part "Torque wrench (reference)" {
   color "#26282b"
   bought
   designation "Click torque wrench, already owned"
-  // rough: sizes scaled from photos beside a ruler, about 3-5% over true size because the tool lies above the ruler
-  param length = 296 mm in 280..360 mm "Length"
-  param head_l = 36 mm in 30..45 mm "Head"
-  param tube_end = 135 mm in 120..200 mm "End of the chrome tube"
-  param collar_at = 163 mm in 150..230 mm "Start of the collar"
-  param drive = 8 mm in 6..13 mm "Drive"
-  param drive_top = 16.3 mm in 14..20 mm "Drive height over the axis"
+  // rough: photo measurements corrected for perspective, about 0.5 mm on diameters and 3 mm on the ends; x = 0 is the collar's front edge
+  param tip = 154 mm in 140..220 mm "Collar to head tip"
+  param ring = 117 mm in 100..180 mm "Collar to tube front"
+  param drive = 6.35 mm in 6..13 mm "Drive"
+  param drive_top = 15 mm in 13..20 mm "Drive height over the axis"
   sketch half on xz {
-    body = polygon([[head_l, 0], [length, 0], [length, 15.3 mm], [collar_at + 34 mm, 15.3 mm], [collar_at + 34 mm, 16.9 mm], [collar_at, 16.9 mm], [collar_at, 12.3 mm], [tube_end, 12.3 mm], [tube_end, 10 mm], [head_l, 10 mm]])
+    body = polygon([[-ring, 0], [120 mm, 0], [120 mm, 12 mm], [117 mm, 14.15 mm], [32 mm, 14.15 mm], [32 mm, 16 mm], [0, 16 mm], [0, 11.6 mm], [-26.2 mm, 11.6 mm], [-26.2 mm, 9.45 mm], [-ring, 9.45 mm]])
   }
   body = revolve(half, axis: x)
-  sketch head_plan on xy(-6 mm) { head = slot(from: [14 mm, 0], to: [head_l + 3 mm, 0], width: 28 mm, end_width: 12 mm) }
+  sketch head_plan on xy(-6 mm) { head = slot(from: [12.8 mm - tip, 0], to: [4 mm - ring, 0], width: 25.6 mm, end_width: 12 mm) }
   head = extrude(head_plan, 12 mm)
-  sketch drive_plan on xy { square = rect(drive, drive, center: [16 mm, 0], corner: 1 mm) }
+  sketch drive_plan on xy { square = rect(drive, drive, center: [15 mm - tip, 0], corner: 0.6 mm) }
   drive_square = extrude(drive_plan, drive_top)
-  sketch knob_plan on xy(-7.6 mm) { knob = circle(d: 10 mm, center: [16 mm, 0]) }
+  sketch knob_plan on xy(-7.6 mm) { knob = circle(d: 10 mm, center: [15 mm - tip, 0]) }
   knob = extrude(knob_plan, 5 mm)
-  sketch pin_plan on xy { pin = circle(d: 6 mm, center: [48 mm, 0]) }
-  pins = extrude(pin_plan, 24 mm, both: true)
-  color head.sides "#c9ccd0"
-  color head.top "#c9ccd0"
-  color body.side(body.edge[8]) "#c9ccd0"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,0 +1,73 @@
+partdown 3
+part "Wrench tray, 13 and 10" {
+  material "PLA"
+  color "#e8792b"
+  made by print(walls: 3, infill: 12)
+  or made by print(walls: 3, infill: 12), material "PETG"
+  param height = 44 mm in 40..45 mm "Tray height, case inside is 45"
+  param rib_w = 3 mm in 1..6 mm "Width of the case's floor ribs, plus play"
+  param rib_h = 2 mm in 0.4..3 mm "Height of the case's floor ribs, plus play"
+  param squeeze = 0.7 mm in 0.2..1.2 mm "How far each spring leaf presses the wrench"
+  sketch plan on xy { outline = rect(196.3 mm, 109.1 mm, center: [98.15 mm, 54.55 mm], corner: 3 mm) }
+  block = extrude(plan, height)
+  // Traced from the photo, 0.4 mm play all round
+  sketch w13_plan on block.top { outline = polygon([[161.62 mm, 14.44 mm], [155.31 mm, 14.06 mm], [39.46 mm, 14.06 mm], [34.53 mm, 12.59 mm], [31.45 mm, 9.86 mm], [27.36 mm, 7.42 mm], [23.07 mm, 6.34 mm], [17.91 mm, 6.89 mm], [12.92 mm, 9.21 mm], [8.66 mm, 14.13 mm], [8.01 mm, 16.52 mm], [12.23 mm, 31.11 mm], [17.44 mm, 33.52 mm], [22.70 mm, 34.66 mm], [27.85 mm, 34.34 mm], [32.85 mm, 32.52 mm], [37.89 mm, 29.15 mm], [42.77 mm, 26.48 mm], [155.53 mm, 26.14 mm], [161.70 mm, 26.69 mm], [162.98 mm, 28.22 mm], [164.70 mm, 29.41 mm], [166.81 mm, 30.16 mm], [168.81 mm, 30.29 mm], [170.08 mm, 30.09 mm], [171.75 mm, 29.47 mm], [173.22 mm, 28.53 mm], [174.48 mm, 27.27 mm], [175.50 mm, 25.76 mm], [176.24 mm, 24.04 mm], [176.79 mm, 20.90 mm], [176.68 mm, 18.97 mm], [176.25 mm, 17.13 mm], [175.51 mm, 15.42 mm], [174.48 mm, 13.90 mm], [173.22 mm, 12.63 mm], [171.77 mm, 11.67 mm], [170.50 mm, 11.14 mm], [168.82 mm, 10.80 mm], [166.71 mm, 10.92 mm], [164.43 mm, 11.76 mm], [162.67 mm, 13.09 mm]]) }
+  w13_pocket = cut(w13_plan, depth: 11 mm)
+  // Traced from the photo, 0.4 mm play all round
+  sketch w10a_plan on block.top { outline = polygon([[145.80 mm, 54.84 mm], [145.67 mm, 53.20 mm], [145.23 mm, 51.61 mm], [144.50 mm, 50.16 mm], [143.50 mm, 48.86 mm], [142.28 mm, 47.79 mm], [140.88 mm, 46.99 mm], [139.35 mm, 46.48 mm], [137.83 mm, 46.29 mm], [135.47 mm, 46.58 mm], [133.60 mm, 47.36 mm], [131.99 mm, 48.57 mm], [130.70 mm, 50.21 mm], [30.79 mm, 50.09 mm], [26.31 mm, 48.83 mm], [22.75 mm, 46.43 mm], [19.09 mm, 45.06 mm], [15.40 mm, 45.13 mm], [11.63 mm, 46.97 mm], [8.87 mm, 49.98 mm], [8.01 mm, 52.18 mm], [10.40 mm, 62.34 mm], [10.58 mm, 62.59 mm], [15.21 mm, 65.50 mm], [19.44 mm, 65.96 mm], [24.11 mm, 64.82 mm], [27.70 mm, 61.74 mm], [31.56 mm, 59.78 mm], [127.60 mm, 59.49 mm], [131.01 mm, 59.60 mm], [132.31 mm, 61.07 mm], [133.98 mm, 62.20 mm], [135.89 mm, 62.88 mm], [138.27 mm, 63.04 mm], [139.78 mm, 62.77 mm], [141.28 mm, 62.18 mm], [143.59 mm, 60.42 mm], [144.56 mm, 59.13 mm], [145.25 mm, 57.73 mm]]) }
+  w10a_pocket = cut(w10a_plan, depth: 9 mm)
+  // Traced from the photo, 0.4 mm play all round
+  sketch w10b_plan on block.top { outline = polygon([[145.80 mm, 87.34 mm], [145.67 mm, 85.70 mm], [145.23 mm, 84.11 mm], [144.50 mm, 82.66 mm], [143.50 mm, 81.36 mm], [142.28 mm, 80.29 mm], [140.88 mm, 79.49 mm], [139.35 mm, 78.98 mm], [137.83 mm, 78.79 mm], [135.47 mm, 79.08 mm], [133.60 mm, 79.86 mm], [131.99 mm, 81.07 mm], [130.70 mm, 82.71 mm], [30.79 mm, 82.59 mm], [26.31 mm, 81.33 mm], [22.75 mm, 78.93 mm], [19.09 mm, 77.56 mm], [15.40 mm, 77.63 mm], [11.63 mm, 79.47 mm], [8.87 mm, 82.48 mm], [8.01 mm, 84.68 mm], [10.40 mm, 94.84 mm], [10.58 mm, 95.09 mm], [15.21 mm, 98.00 mm], [19.44 mm, 98.46 mm], [24.11 mm, 97.32 mm], [27.70 mm, 94.24 mm], [31.56 mm, 92.28 mm], [127.60 mm, 91.99 mm], [131.01 mm, 92.10 mm], [132.31 mm, 93.57 mm], [133.98 mm, 94.70 mm], [135.89 mm, 95.38 mm], [138.27 mm, 95.54 mm], [139.78 mm, 95.27 mm], [141.28 mm, 94.68 mm], [143.59 mm, 92.92 mm], [144.56 mm, 91.63 mm], [145.25 mm, 90.23 mm]]) }
+  w10b_pocket = cut(w10b_plan, depth: 9 mm)
+  // Finger trough between the shanks
+  sketch trough_plan on xz(-2.2 mm) { trough = polygon([[61 mm, height + 5 mm], [62 mm, height - 25 mm], [88 mm, height - 25 mm], [89 mm, height + 5 mm]], corner: [0, 6 mm, 6 mm, 0]) }
+  trough = cut(trough_plan, depth: 104.70 mm)
+  // Spring leaf along the shank, free behind and below
+  sketch w13_well_plan on block.top { well = rect(33 mm, 16.17 mm, center: [107.5 mm, 22.15 mm], corner: 1 mm) }
+  w13_well = cut(w13_well_plan, depth: 20 mm)
+  sketch w13_leaf_plan on xy(height - 21 mm) {
+    leaf = rect(37 mm, 0.9 mm, center: [107.5 mm, 27.58 mm])
+  }
+  w13_leaf = extrude(w13_leaf_plan, 20.4 mm)
+  sketch w13_bump_section on yz(103.5 mm) { bump = polygon([[27.63 mm, height - 14 mm], [25.88 mm - squeeze, height - 11 mm], [25.88 mm - squeeze, height - 4 mm], [27.63 mm, height - 0.8 mm]]) }
+  w13_bump = extrude(w13_bump_section, 8 mm)
+  // Spring leaf along the shank, free behind and below
+  sketch w10a_well_plan on block.top { well = rect(33 mm, 13.34 mm, center: [107.5 mm, 56.83 mm], corner: 1 mm) }
+  w10a_well = cut(w10a_well_plan, depth: 20 mm)
+  sketch w10a_leaf_plan on xy(height - 21 mm) {
+    leaf = rect(37 mm, 0.9 mm, center: [107.5 mm, 60.85 mm])
+  }
+  w10a_leaf = extrude(w10a_leaf_plan, 20.4 mm)
+  sketch w10a_bump_section on yz(103.5 mm) { bump = polygon([[60.90 mm, height - 12 mm], [59.15 mm - squeeze, height - 9 mm], [59.15 mm - squeeze, height - 4 mm], [60.90 mm, height - 0.8 mm]]) }
+  w10a_bump = extrude(w10a_bump_section, 8 mm)
+  // Spring leaf along the shank, free behind and below
+  sketch w10b_well_plan on block.top { well = rect(33 mm, 13.34 mm, center: [107.5 mm, 89.33 mm], corner: 1 mm) }
+  w10b_well = cut(w10b_well_plan, depth: 20 mm)
+  sketch w10b_leaf_plan on xy(height - 21 mm) {
+    leaf = rect(37 mm, 0.9 mm, center: [107.5 mm, 93.35 mm])
+  }
+  w10b_leaf = extrude(w10b_leaf_plan, 20.4 mm)
+  sketch w10b_bump_section on yz(103.5 mm) { bump = polygon([[93.40 mm, height - 12 mm], [91.65 mm - squeeze, height - 9 mm], [91.65 mm - squeeze, height - 4 mm], [93.40 mm, height - 0.8 mm]]) }
+  w10b_bump = extrude(w10b_bump_section, 8 mm)
+  sketch label_plan on block.top {
+    size_w13 = text("13", height: 6 mm, font: bold, at: [183.9 mm, 17.5 mm], align: center)
+    size_w10a = text("10", height: 6 mm, font: bold, at: [152.9 mm, 52.5 mm], align: center)
+    size_w10b = text("10", height: 6 mm, font: bold, at: [152.9 mm, 85 mm], align: center)
+  }
+  labels = cut(label_plan, depth: 0.6 mm)
+  // rough: straddles the case floor's 10 x 5 grid of ribs; the pitch comes from the inside size, the rib size is a guess
+  sketch grid_plan on xy(rib_h) {
+    across_0 = rect(rib_w, 119.1 mm, center: [-0.60 mm, 54.55 mm])
+    across_1 = rect(rib_w, 119.1 mm, center: [38.80 mm, 54.55 mm])
+    across_2 = rect(rib_w, 119.1 mm, center: [78.20 mm, 54.55 mm])
+    across_3 = rect(rib_w, 119.1 mm, center: [117.60 mm, 54.55 mm])
+    across_4 = rect(rib_w, 119.1 mm, center: [157.00 mm, 54.55 mm])
+    across_5 = rect(rib_w, 119.1 mm, center: [196.40 mm, 54.55 mm])
+    along_0 = rect(206.3 mm, rib_w, center: [98.15 mm, -0.30 mm])
+    along_1 = rect(206.3 mm, rib_w, center: [98.15 mm, 54.50 mm])
+    along_2 = rect(206.3 mm, rib_w, center: [98.15 mm, 109.30 mm])
+  }
+  grid_grooves = cut(grid_plan, depth: rib_h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

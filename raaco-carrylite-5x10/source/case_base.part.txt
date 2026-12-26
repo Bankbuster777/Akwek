@@ -1,14 +1,29 @@
 partdown 3
-part "RAACO CarryLite 5x10 case (reference)" {
+part "RAACO CarryLite 55 5x10 case (reference)" {
   material "PP" (density: 905 kg/m3)
   color "#2b4763"
   bought
   designation "RAACO CarryLite 55 5x10-0"
-  param inner_h = 45 mm in 45..67 mm "Inside height: 45 or 67"
-  // rough: only the published inside size, 394 x 274 mm, is real; walls, corners and floor pattern are guesses
-  sketch plan on xy(-2 mm) { outline = rect(413 mm, 290 mm, center: [195 mm, 135 mm], corner: 12 mm) }
-  block = extrude(plan, inner_h + 2 mm)
-  sketch well_plan on block.top { well = rect(394 mm, 274 mm, center: [195 mm, 135 mm], corner: 4 mm) }
-  well = cut(well_plan, depth: inner_h)
+  // rough: only the published inside size, 394 x 274 x 45 mm, is real; walls, corners and the floor ribs' size are guesses
+  sketch plan on xy(-2 mm) { outline = rect(413 mm, 290 mm, center: [197 mm, 137 mm], corner: 12 mm) }
+  block = extrude(plan, 47 mm)
+  sketch well_plan on block.top { well = rect(394 mm, 274 mm, center: [197 mm, 137 mm], corner: 3 mm) }
+  well = cut(well_plan, depth: 45 mm)
+  sketch rib_plan on xy(-0.5 mm) {
+    x1 = rect(1.6 mm, 274 mm, center: [39.4 mm, 137 mm])
+    x2 = rect(1.6 mm, 274 mm, center: [78.8 mm, 137 mm])
+    x3 = rect(1.6 mm, 274 mm, center: [118.2 mm, 137 mm])
+    x4 = rect(1.6 mm, 274 mm, center: [157.6 mm, 137 mm])
+    x5 = rect(1.6 mm, 274 mm, center: [197.0 mm, 137 mm])
+    x6 = rect(1.6 mm, 274 mm, center: [236.4 mm, 137 mm])
+    x7 = rect(1.6 mm, 274 mm, center: [275.8 mm, 137 mm])
+    x8 = rect(1.6 mm, 274 mm, center: [315.2 mm, 137 mm])
+    x9 = rect(1.6 mm, 274 mm, center: [354.6 mm, 137 mm])
+    y1 = rect(394 mm, 1.6 mm, center: [197 mm, 54.8 mm])
+    y2 = rect(394 mm, 1.6 mm, center: [197 mm, 109.6 mm])
+    y3 = rect(394 mm, 1.6 mm, center: [197 mm, 164.4 mm])
+    y4 = rect(394 mm, 1.6 mm, center: [197 mm, 219.2 mm])
+  }
+  ribs = extrude(rib_plan, 1.7 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

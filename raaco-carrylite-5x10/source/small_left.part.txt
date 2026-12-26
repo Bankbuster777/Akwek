@@ -1,0 +1,31 @@
+partdown 3
+part "Small tools, long tray" {
+  material "PLA"
+  color "#d9dcdd"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param height = 44 mm in 40..45 mm "Tray height, case inside is 45"
+  param rib_w = 3 mm in 1..6 mm "Width of the case's floor ribs, plus play"
+  param rib_h = 2 mm in 0.4..3 mm "Height of the case's floor ribs, plus play"
+  sketch plan on xy { outline = rect(196.3 mm, 54.4 mm, center: [98.15 mm, 27.20 mm], corner: 3 mm) }
+  block = extrude(plan, height)
+  // Open cells
+  sketch cell_plan on block.top {
+    cell_0 = rect(192.70 mm, 50.80 mm, center: [98.15 mm, 27.2 mm], corner: 3 mm)
+  }
+  cells = cut(cell_plan, depth: height - 4 mm)
+  // rough: straddles the case floor's 10 x 5 grid of ribs; the pitch comes from the inside size, the rib size is a guess
+  sketch grid_plan on xy(rib_h) {
+    across_0 = rect(rib_w, 64.4 mm, center: [-0.60 mm, 27.20 mm])
+    across_1 = rect(rib_w, 64.4 mm, center: [38.80 mm, 27.20 mm])
+    across_2 = rect(rib_w, 64.4 mm, center: [78.20 mm, 27.20 mm])
+    across_3 = rect(rib_w, 64.4 mm, center: [117.60 mm, 27.20 mm])
+    across_4 = rect(rib_w, 64.4 mm, center: [157.00 mm, 27.20 mm])
+    across_5 = rect(rib_w, 64.4 mm, center: [196.40 mm, 27.20 mm])
+    along_0 = rect(206.3 mm, rib_w, center: [98.15 mm, -0.50 mm])
+    along_1 = rect(206.3 mm, rib_w, center: [98.15 mm, 54.30 mm])
+  }
+  grid_grooves = cut(grid_plan, depth: rib_h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

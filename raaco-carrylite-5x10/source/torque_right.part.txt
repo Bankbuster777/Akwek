@@ -1,36 +1,60 @@
 partdown 3
 part "Torque tray, handle half" {
-  material "PETG"
+  material "PLA"
   color "#e8792b"
-  made by print(walls: 3, infill: 10)
-  or made by print(walls: 3, infill: 10), material "PLA"
-  param height = 43 mm in 43..65 mm "Height: 43 for CarryLite 55, 65 for CarryLite 80"
-  // Raises every floor with the rim, so the tools always sit just under the lid
-  let lift = height - 43 mm
-  param lane_w = 37 mm in 35..37.5 mm "Lane width, for the 34 mm collar"
-  let lane_z = height - 21 mm
-  sketch plan on xy { outline = rect(195 mm, 84 mm, center: [97.5 mm, 42 mm], corner: 4 mm) }
+  made by print(walls: 3, infill: 12)
+  or made by print(walls: 3, infill: 12), material "PETG"
+  param height = 44 mm in 40..45 mm "Tray height, case inside is 45"
+  param rib_w = 3 mm in 1..6 mm "Width of the case's floor ribs, plus play"
+  param rib_h = 2 mm in 0.4..3 mm "Height of the case's floor ribs, plus play"
+  param axis_z = 22 mm in 21..23 mm "Height of the torque wrenches' axis"
+  param fit = 0.8 mm in 0.3..2 mm "Play on the diameters"
+  param tube_d = 18.9 mm in 18..20.5 mm "Chrome tube"
+  param sleeve_d = 23.2 mm in 22..25 mm "Scale sleeve"
+  param collar_d = 32 mm in 31..34 mm "Collar"
+  param handle_d = 28.3 mm in 27..30 mm "Handle"
+  sketch plan on xy { outline = rect(196.3 mm, 109.1 mm, center: [98.15 mm, 54.55 mm], corner: 3 mm) }
   block = extrude(plan, height)
-
-  // Ends leave about 6 mm beyond each wrench's longest setting
-  param small_end = 110 mm in 100..115 mm "End of the short lane"
-  param large_end = 170 mm in 160..173 mm "End of the long lane"
-  sketch small_section on yz(small_end) {
-    lane = circle(d: lane_w, center: [21 mm, lane_z]) + rect(lane_w, 30 mm, center: [21 mm, lane_z + 15 mm])
+  // Short wrench: tube
+  sketch short_tube_section on yz(37.90 mm) { lane = circle(d: tube_d + fit, center: [31.50 mm, axis_z]) + rect(tube_d + fit, 40 mm, center: [31.50 mm, axis_z + 20 mm]) }
+  short_tube = cut(short_tube_section, depth: 38.90 mm)
+  // Short wrench: sleeve
+  sketch short_sleeve_section on yz(62.90 mm) { lane = circle(d: sleeve_d + fit, center: [31.50 mm, axis_z]) + rect(sleeve_d + fit, 40 mm, center: [31.50 mm, axis_z + 20 mm]) }
+  short_sleeve = cut(short_sleeve_section, depth: 28.00 mm)
+  // Short wrench: collar
+  sketch short_collar_section on yz(97.40 mm) { lane = circle(d: collar_d + fit, center: [31.50 mm, axis_z]) + rect(collar_d + fit, 40 mm, center: [31.50 mm, axis_z + 20 mm]) }
+  short_collar = cut(short_collar_section, depth: 35.00 mm)
+  // Short wrench: handle
+  sketch short_handle_section on yz(189.90 mm) { lane = circle(d: handle_d + fit, center: [31.50 mm, axis_z]) + rect(handle_d + fit, 40 mm, center: [31.50 mm, axis_z + 20 mm]) }
+  short_handle = cut(short_handle_section, depth: 93.00 mm)
+  // Long wrench: tube
+  sketch long_tube_section on yz(20.90 mm) { lane = circle(d: tube_d + fit, center: [77.60 mm, axis_z]) + rect(tube_d + fit, 40 mm, center: [77.60 mm, axis_z + 20 mm]) }
+  long_tube = cut(long_tube_section, depth: 21.90 mm)
+  // Long wrench: sleeve
+  sketch long_sleeve_section on yz(45.90 mm) { lane = circle(d: sleeve_d + fit, center: [77.60 mm, axis_z]) + rect(sleeve_d + fit, 40 mm, center: [77.60 mm, axis_z + 20 mm]) }
+  long_sleeve = cut(long_sleeve_section, depth: 28.00 mm)
+  // Long wrench: collar
+  sketch long_collar_section on yz(80.40 mm) { lane = circle(d: collar_d + fit, center: [77.60 mm, axis_z]) + rect(collar_d + fit, 40 mm, center: [77.60 mm, axis_z + 20 mm]) }
+  long_collar = cut(long_collar_section, depth: 35.00 mm)
+  // Long wrench: handle
+  sketch long_handle_section on yz(172.90 mm) { lane = circle(d: handle_d + fit, center: [77.60 mm, axis_z]) + rect(handle_d + fit, 40 mm, center: [77.60 mm, axis_z + 20 mm]) }
+  long_handle = cut(long_handle_section, depth: 93.00 mm)
+  // Finger trough: reaches both sides of both handles
+  sketch trough_plan on xz(-2.2 mm) { trough = polygon([[107.90 mm, height + 5 mm], [114.90 mm, 5.2 mm], [152.90 mm, 5.2 mm], [159.90 mm, height + 5 mm]], corner: [0, 8 mm, 8 mm, 0]) }
+  trough = cut(trough_plan, depth: 104.70 mm)
+  // rough: straddles the case floor's 10 x 5 grid of ribs; the pitch comes from the inside size, the rib size is a guess
+  sketch grid_plan on xy(rib_h) {
+    across_0 = rect(rib_w, 119.1 mm, center: [-0.10 mm, 54.55 mm])
+    across_1 = rect(rib_w, 119.1 mm, center: [39.30 mm, 54.55 mm])
+    across_2 = rect(rib_w, 119.1 mm, center: [78.70 mm, 54.55 mm])
+    across_3 = rect(rib_w, 119.1 mm, center: [118.10 mm, 54.55 mm])
+    across_4 = rect(rib_w, 119.1 mm, center: [157.50 mm, 54.55 mm])
+    across_5 = rect(rib_w, 119.1 mm, center: [196.90 mm, 54.55 mm])
+    along_0 = rect(206.3 mm, rib_w, center: [98.15 mm, -0.00 mm])
+    along_1 = rect(206.3 mm, rib_w, center: [98.15 mm, 54.80 mm])
+    along_2 = rect(206.3 mm, rib_w, center: [98.15 mm, 109.60 mm])
   }
-  small_lane = cut(small_section, depth: small_end + 5 mm)
-  sketch large_section on yz(large_end) {
-    lane = circle(d: lane_w, center: [63 mm, lane_z]) + rect(lane_w, 30 mm, center: [63 mm, lane_z + 15 mm])
-  }
-  large_lane = cut(large_section, depth: large_end + 5 mm)
-  // Uses the length left over behind the handles for sockets and bits
-  sketch pocket_plan on block.top {
-    small_pocket = rect(189.5 mm - small_end, lane_w, center: [(small_end + 195 mm - 0.5 mm) / 2, 21 mm], corner: 4 mm)
-    large_pocket = rect(189.5 mm - large_end, lane_w, center: [(large_end + 195 mm - 0.5 mm) / 2, 63 mm], corner: 4 mm)
-  }
-  pockets = cut(pocket_plan, depth: height - 3 mm)
-  // Clears the case's rounded floor edge and the first printed layer's spread
-  foot = chamfer(edges(block.bottom, block.sides), 1.2 mm)
+  grid_grooves = cut(grid_plan, depth: rib_h)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(block.bottom, at: [0, 0])
 }
